@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "litm-reorder"
+version = "0.1.0"
+description = "Lost-in-the-Middle sandwich reordering — place the most relevant items at the edges of the LLM context window."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "synclab-technologies" }]
+keywords = ["lost-in-the-middle", "litm", "reorder", "rag", "llm", "context-window"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov", "ruff"]
+
+[project.urls]
+Repository = "https://github.com/synclab-technologies/litm-reorder"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/litm_reorder"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
